@@ -46,7 +46,7 @@ This file provides guidance to Codex when working with code in this repository.
 
 ## Dependencies
 
-- Java 21; parent `com.kingsrook:qbit-build-parent:2.1.1` with guardrails; the default-active `qqq-snapshot` profile imports `qqq-bom-pom:4.1.0-RC.13`.
+- Java 21 and `com.kingsrook:qbit-build-parent:3.0.0-RC.1`. The parent imports the QQQ 4.3.0-RC.1 BOM.
 - Tests: JUnit 5, AssertJ, H2, Liquibase.
 
 ## Release

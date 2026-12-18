@@ -1,5 +1,7 @@
 # QBit Release Notes
 
+**Local candidate** 0.1.0-RC.5 uses Java 21 and QQQ 4.3.0-RC.1 through `qbit-build-parent` 3.0.0-RC.1. Install the candidate locally to use the example dependency. The pinned Gitea workflow runs verification with publishing disabled.
+
 Customer-facing release notes for every release of a QQQ application. When a new version starts
 for the first time, the qbit records it once (across all pods), drafts plain-language notes from
 the merged pull requests in the application's GitHub releases and from platform component
@@ -10,7 +12,7 @@ for users who opted in, by email) and adds the release to a "What's new" page. D
 
 ## Requirements
 
-- Java 21, QQQ 4.1.0-RC.13 or newer.
+- Java 21, QQQ 4.3.0-RC.1.
 - An RDBMS backend (PostgreSQL in production; H2 in tests).
 - Optional: `qqq-middleware-javalin` for the UI API; a notification sink (qbit-alerts) to deliver
   notifications. Without one, publishing still works and notifications are only logged.
@@ -21,7 +23,7 @@ for users who opted in, by email) and adds the release to a "What's new" page. D
 <dependency>
    <groupId>com.kingsrook.qbits</groupId>
    <artifactId>qbit-release-notes</artifactId>
-   <version>0.1.0-RC.1</version>
+   <version>0.1.0-RC.5</version>
 </dependency>
 ```
 
@@ -93,3 +95,12 @@ What's new from the UI API (Next UI does this when the extension is installed).
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+## Build, install and use the QQQ 4.3 candidate
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1, qbit-build-parent 3.0.0-RC.1 and any required sibling QBits.
+Run `bash ./mvnw -B install` from the repository root to test and install the candidate locally.
+Add `com.kingsrook.qbits:qbit-release-notes:0.1.0-RC.5` to a test application. The entry point is `com.kingsrook.qbits.releasenotes.ReleaseNotesQBitProducer`.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).
