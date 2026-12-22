@@ -30,7 +30,7 @@ This file provides guidance to Codex when working with code in this repository.
 - Internal fields (source refs, titles, commit, source log, component versions) never leave the admin tables or appear in the UI API.
 - Nothing an automated drafter wrote is published unless settings say AUTO_PUBLISH; the sanitizer gates every publish.
 - No secrets in metadata: GitHub tokens are read from the environment at call time.
-- No foreign keys; DB changes only in the Liquibase changelog.
+- DB changes only in the Liquibase changelog; the only foreign key is item -> release.
 
 ## Naming (owner rule)
 
@@ -46,7 +46,7 @@ This file provides guidance to Codex when working with code in this repository.
 
 ## Dependencies
 
-- Java 21; parent `com.kingsrook:qbit-build-parent:2.1.1` with guardrails; the default-active `qqq-snapshot` profile imports `qqq-bom-pom:4.1.0-RC.13`.
+- Java 21 and `com.kingsrook:qbit-build-parent:3.0.0-RC.1`. The parent imports the QQQ 4.3.0-RC.1 BOM.
 - Tests: JUnit 5, AssertJ, H2, Liquibase.
 
 ## Release
